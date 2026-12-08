@@ -126,7 +126,12 @@ document.addEventListener("DOMContentLoaded", () => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
           navLinks.forEach((a) => {
-            const isActive = a.getAttribute("href") === `#${e.target.id}`;
+            // The Work link covers the graphic, UI/UX, and web dev sections
+            const workIds = ["graphic", "uiux", "webdev"];
+            const target = workIds.includes(e.target.id)
+              ? "#graphic"
+              : `#${e.target.id}`;
+            const isActive = a.getAttribute("href") === target;
             a.classList.toggle("active", isActive);
           });
         }
@@ -163,30 +168,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const overlays = document.querySelectorAll(".case-overlay");
   const closeBtn = document.getElementById("caseCloseBtn");
+  const pageRegions = document.querySelectorAll("nav, main, footer");
   let activeCase = null;
+  let lastFocus = null;
 
   function openCase(id) {
     if (activeCase) activeCase.classList.remove("open");
+    else lastFocus = document.activeElement;
     activeCase = document.getElementById("case-" + id);
     if (!activeCase) return;
     activeCase.classList.add("open");
     activeCase.scrollTop = 0;
     closeBtn.classList.add("visible");
+    pageRegions.forEach((el) => el.setAttribute("inert", ""));
     document.body.style.overflow = "hidden";
+    closeBtn.focus();
   }
 
   function closeCase() {
     if (activeCase) activeCase.classList.remove("open");
     activeCase = null;
     closeBtn.classList.remove("visible");
+    pageRegions.forEach((el) => el.removeAttribute("inert"));
     document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
   }
 
   // Open on card click
   document.querySelectorAll(".proj-card").forEach((card) => {
     card.addEventListener("click", () => openCase(card.dataset.project));
     card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") openCase(card.dataset.project);
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openCase(card.dataset.project);
+      }
     });
   });
 

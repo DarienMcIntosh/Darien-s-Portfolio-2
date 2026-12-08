@@ -9,7 +9,7 @@
   --lime: #c8ff3e;
   --grey: #111111;
   --grey2: #151515;
-  --mid: #666;
+  --mid: #999;
   --border: #1c1c1c;
 
   --ff-display: "Bebas Neue", sans-serif;
@@ -110,6 +110,10 @@ nav {
   align-items: center;
   padding: 1.2rem 5rem;
   z-index: 200;
+  /* Blur and a light tint keep the links readable over the hero photo */
+  background: rgba(7, 7, 7, 0.35);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   transition:
     background 0.4s,
     border-color 0.4s;
@@ -140,7 +144,7 @@ nav.scrolled {
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  opacity: 0.5;
+  opacity: 0.85;
   transition:
     opacity 0.2s,
     color 0.2s;
@@ -199,17 +203,21 @@ nav.scrolled {
   max-height: 0;
   overflow: hidden;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transition:
     max-height 0.35s ease,
     opacity 0.25s ease,
-    padding 0.35s ease;
+    padding 0.35s ease,
+    visibility 0s 0.35s;
 }
 .nav-mobile-menu.open {
   max-height: 420px;
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   padding: 0.5rem 0;
+  transition-delay: 0s;
   border-bottom: 1px solid var(--border);
 }
 .nav-mobile-menu li {
@@ -247,7 +255,7 @@ section {
 
 .section-label {
   font-family: var(--ff-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--lime);
@@ -271,9 +279,9 @@ section {
 
 /* ── HERO ───────────────────────────────────────────────── */
 #hero {
-  min-height: 100vh;
+  min-height: 85vh;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.2fr 0.8fr;
   position: relative;
   overflow: hidden;
   padding: 0;
@@ -288,7 +296,7 @@ section {
 }
 .hero-tag {
   font-family: var(--ff-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--lime);
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -328,7 +336,7 @@ section {
   animation: fadeUp 0.9s 0.45s var(--ease-out) forwards;
 }
 .hero-role-chip {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-family: var(--ff-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -410,8 +418,6 @@ section {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
 }
 .hero-grad-l,
 .hero-grad-b {
@@ -431,7 +437,7 @@ section {
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--ff-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   color: var(--mid);
   text-transform: uppercase;
@@ -523,7 +529,7 @@ section {
 }
 .principle-num {
   font-family: var(--ff-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--lime);
   letter-spacing: 0.2em;
   margin-bottom: 0.35rem;
@@ -534,7 +540,7 @@ section {
   margin-bottom: 0.35rem;
 }
 .principle-text {
-  font-size: 0.82rem;
+  font-size: 1rem;
   line-height: 1.75;
   color: var(--mid);
 }
@@ -557,7 +563,7 @@ section {
 .tool-chip {
   border: 1px solid #252525;
   padding: 0.45rem 1.1rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-family: var(--ff-mono);
   color: #777;
   letter-spacing: 0.1em;
@@ -582,7 +588,7 @@ section {
   align-items: end;
 }
 .graphic-desc {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.85;
   color: #777;
 }
@@ -626,7 +632,7 @@ section {
 }
 .item-cat {
   font-family: var(--ff-mono);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   color: var(--lime);
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -650,15 +656,11 @@ section {
 /* Center column */
 .d2 {
   grid-column: 5 / 9;
-  grid-row: 1 / 6;
+  grid-row: 1 / 8;
 } /* Lightning Bolt */
-.d8 {
-  grid-column: 5 / 9;
-  grid-row: 6 / 10;
-} /* Vibely promo */
 .d6 {
   grid-column: 5 / 9;
-  grid-row: 10 / 13;
+  grid-row: 8 / 13;
 } /* McLaren P1 */
 
 /* Right column */
@@ -717,7 +719,7 @@ section {
 
 .section-label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: var(--muted);
   text-transform: uppercase;
@@ -734,7 +736,7 @@ section {
 
 .uiux2-sub {
   max-width: 380px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--muted);
   line-height: 1.7;
   text-align: right;
@@ -794,9 +796,6 @@ section {
 }
 .proj-card.blaze .proj-card-bg {
   background: linear-gradient(160deg, #0c0905 0%, #1c150a 40%, #856925 100%);
-}
-.proj-card.voyage .proj-card-bg {
-  background: linear-gradient(160deg, #05080c 0%, #0a141c 40%, #256285 100%);
 }
 
 /* Floating mock screen visual */
@@ -935,12 +934,6 @@ section {
   display: block;
 }
 
-.proj-card.voyage .proj-mock {
-  padding: 3rem 2rem;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 7rem;
-}
 
 .proj-card.blaze .proj-mock {
   padding: 3rem 2rem;
@@ -982,7 +975,7 @@ section {
 
 .proj-index {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   color: var(--muted);
   margin-bottom: 0.6rem;
@@ -991,7 +984,7 @@ section {
 .proj-type {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   color: var(--white);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1021,7 +1014,7 @@ section {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--white);
@@ -1052,13 +1045,18 @@ section {
   background: var(--black);
   overflow-y: auto;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.4s ease;
+  transition:
+    opacity 0.4s ease,
+    visibility 0s 0.4s;
 }
 
 .case-overlay.open {
   opacity: 1;
+  visibility: visible;
   pointer-events: all;
+  transition: opacity 0.4s ease;
 }
 
 /* Close button */
@@ -1119,7 +1117,7 @@ section {
 
 .case-hero-label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: rgba(255, 255, 255, 0.5);
   text-transform: uppercase;
@@ -1156,7 +1154,7 @@ section {
 
 .case-tag {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   padding: 4px 10px;
   border: 1px solid var(--border);
@@ -1241,7 +1239,7 @@ section {
 
 .case-section-label {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1286,7 +1284,7 @@ section {
 .beat-num {
   display: block;
   font-family: var(--ff-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   color: var(--mid);
   margin-bottom: 0.8rem;
@@ -1356,7 +1354,7 @@ section {
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.03);
   font-family: var(--ff-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.03em;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.85);
@@ -1399,7 +1397,7 @@ section {
 
 .palette-swatch span {
   font-family: var(--ff-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.03em;
   color: rgba(255, 255, 255, 0.9);
   background: rgba(0, 0, 0, 0.45);
@@ -1416,7 +1414,7 @@ section {
 
 .case-closing p {
   font-family: var(--ff-body);
-  font-size: 0.92rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--mid);
   max-width: 42em;
@@ -1482,7 +1480,7 @@ section {
 .case-next-proj {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--muted);
   letter-spacing: 0.1em;
   cursor: pointer;
@@ -1532,7 +1530,7 @@ section {
   border-top: 1px solid var(--border);
 }
 .broadcast-intro {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.85;
   color: #777;
   max-width: 700px;
@@ -1587,7 +1585,7 @@ section {
   margin-bottom: 0.6rem;
 }
 .broadcast-desc {
-  font-size: 0.82rem;
+  font-size: 1rem;
   line-height: 1.8;
   color: #777;
   margin-bottom: 1.4rem;
@@ -1599,7 +1597,7 @@ section {
   margin-bottom: 1.4rem;
 }
 .meta-chip {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-family: var(--ff-mono);
   color: var(--lime);
   background: rgba(200, 255, 62, 0.06);
@@ -1611,7 +1609,7 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-family: var(--ff-mono);
   color: #666;
   letter-spacing: 0.1em;
@@ -1701,7 +1699,7 @@ section {
   position: relative;
 }
 .web-card-desc {
-  font-size: 0.82rem;
+  font-size: 1rem;
   line-height: 1.8;
   color: #666;
   margin-bottom: 1.4rem;
@@ -1714,7 +1712,7 @@ section {
 }
 .stack-item {
   font-family: var(--ff-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--lime);
   background: rgba(200, 255, 62, 0.05);
   border: 1px solid rgba(200, 255, 62, 0.15);
@@ -1727,7 +1725,7 @@ section {
   gap: 0.4rem;
   margin-top: 1.4rem;
   color: #555;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-family: var(--ff-mono);
   letter-spacing: 0.1em;
   transition: color 0.2s;
@@ -1758,7 +1756,7 @@ section {
   color: var(--lime);
 }
 .contact-sub {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: #888;
   margin-top: 1.8rem;
   line-height: 1.8;
@@ -1777,7 +1775,7 @@ section {
 }
 .contact-label {
   font-family: var(--ff-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.25em;
   color: var(--mid);
   text-transform: uppercase;
@@ -1808,7 +1806,7 @@ footer {
   align-items: center;
 }
 .footer-copy {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: #333;
   font-family: var(--ff-mono);
 }
@@ -1908,8 +1906,7 @@ footer {
   .d4,
   .d5,
   .d6,
-  .d7,
-  .d8 {
+  .d7 {
     grid-column: auto;
     grid-row: auto;
   }
@@ -1953,7 +1950,7 @@ footer {
     word-break: break-word;
   }
   .hero-desc {
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     max-width: 100%;
   }
   .hero-ctas {
@@ -1967,7 +1964,7 @@ footer {
     padding: 0.9rem 1.5rem;
   }
   .hero-tag {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
   }
 
   /* ── General section padding ── */
@@ -1985,7 +1982,7 @@ footer {
     gap: 2rem;
   }
   .about-right p {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
   }
 
   /* ── Graphic ── */
@@ -1995,7 +1992,7 @@ footer {
     gap: 3px;
   }
   .graphic-desc {
-    font-size: 0.88rem;
+    font-size: 0.95rem;
   }
 
   /* ── UI/UX section ── */
@@ -2012,7 +2009,7 @@ footer {
   .uiux2-sub {
     text-align: left;
     max-width: 100%;
-    font-size: 0.88rem;
+    font-size: 0.95rem;
   }
 
   /* Project cards */
@@ -2046,7 +2043,7 @@ footer {
     line-height: 0.92;
   }
   .case-hero-label {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     margin-bottom: 0.5rem;
   }
   .case-hero-meta {
@@ -2056,7 +2053,7 @@ footer {
     gap: 4px;
   }
   .case-tag {
-    font-size: 0.58rem;
+    font-size: 0.75rem;
     padding: 3px 7px;
   }
 
@@ -2076,7 +2073,7 @@ footer {
   }
 
   .case-text {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
   }
 
   /* CTA row */
@@ -2129,7 +2126,7 @@ footer {
     font-size: clamp(3rem, 14vw, 4.5rem);
   }
   .contact-sub {
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     max-width: 100%;
   }
   .contact-value {
@@ -2147,6 +2144,130 @@ footer {
     text-align: center;
   }
   .footer-copy {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
   }
+}
+
+/* ── ACCESSIBILITY ──────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10000;
+  background: var(--lime);
+  color: var(--black);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--ff-mono);
+  font-size: 0.8rem;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.proj-card:focus-visible .proj-cta {
+  opacity: 1;
+  transform: translateX(0);
+}
+@media (hover: none) {
+  .proj-cta {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── NEW PROJECT CARDS ──────────────────────────────────── */
+.proj-card.gate .proj-card-bg {
+  background: linear-gradient(160deg, #0f0b08 0%, #2b1a10 40%, #c4602c 100%);
+}
+.proj-card.yardscape .proj-card-bg {
+  background: linear-gradient(160deg, #0b0c09 0%, #1d1f17 40%, #6f705a 100%);
+}
+.proj-card.yardscape .proj-mock {
+  padding: 3rem 2rem;
+  margin-bottom: 7rem;
+}
+
+/* ── CASE OUTCOME ───────────────────────────────────────── */
+.case-result {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: baseline;
+  margin: 4rem 0 0;
+  padding: 1.6rem 2rem;
+  border: 1px solid var(--glass-border-bright);
+  border-radius: 20px;
+  background: var(--glass-bg-1);
+}
+.case-result span {
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.case-result p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  .case-result {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+}
+
+/* ── PHONE FRAMES: status bar blends into the screen ─────────
+   The screen now runs to the top of the frame and the notch is drawn
+   over it at the same height as the time and signal icons, like a real
+   phone. Tweak --island-top if a screen's status bar sits higher or
+   lower than a standard 393pt iPhone export. */
+.screen-phone-frame,
+.mock-phone {
+  position: relative;
+  container-type: inline-size;
+  --island-top: 2.8cqw;
+}
+.screen-phone-frame .screen-phone-bar,
+.mock-phone-bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: transparent;
+  z-index: 3;
+  pointer-events: none;
+}
+.screen-phone-bar::after {
+  content: none;
+}
+.screen-phone-frame .mock-notch,
+.mock-phone .mock-notch {
+  width: 32px;
+  height: 10px;
+  margin-top: 4px;
+  width: 32cqw;
+  height: 9.4cqw;
+  margin-top: var(--island-top);
+  border-radius: 999px;
+  background: #000;
 }
