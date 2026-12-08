@@ -2271,3 +2271,19 @@ footer {
   border-radius: 999px;
   background: #000;
 }
+
+/* ── PHONE FRAMES: show the whole screen ─────────────────────
+   The frame now takes its height from the screenshot itself, so the
+   bottom tab bar and home indicator are never cropped. */
+.screen-phone-frame {
+  aspect-ratio: auto;
+}
+.screen-phone-frame .screen-phone-inner {
+  flex: none;
+}
+.screen-phone-frame .screen-real-img {
+  position: static;
+  width: 100%;
+  height: auto;
+  object-fit: fill;
+}
